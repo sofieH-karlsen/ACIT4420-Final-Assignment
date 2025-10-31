@@ -3,3 +3,8 @@ Alice,34.0522,-118.2437,high,5
 Bob,40.7128,-74.0060,medium,10
 Charlie,37.7749,-122.4194,low,2
 Diana,51.5074,-0.1278,high,8
+Ellie,feil,-0.1278,medium,4
+Fredrik,51.5074,feil,medium,7
+Georg,51.5074,-0.1278,noe,10
+Helene,51.5074,-0.1278,high,5.2
+Irene,51.5074,-0.1278,medium,fire
