@@ -8,32 +8,31 @@ class DeliveryValidator:
         self.validDeliveries = self.validDeliveries()
 
     def validDeliveries(self):
-        with open('deliveries.csv', mode='r') as file:
-            csv_reader = csv.DictReader(file)  # Create DictReader
-            validRows = []  # List to store dictionaries
-            nonValidRows = [] # List to store the rows with non-valid data
-            for row in csv_reader:
-                if (self.isFloat(row['latitude'])) and (self.isFloat(row['longitude'])) and (self.isFloat(row['weight_kg'])):
-                    row['latitude'] = self.stringToNumber(row['latitude'])
-                    row['longitude'] = self.stringToNumber(row['longitude'])
-                    row['weight_kg'] = self.stringToNumber(row['weight_kg'])
+        try:
+            with open('deliveries.csv', mode='r') as file:
+                csv_reader = csv.DictReader(file)  # Create DictReader
+                validRows = []  # List to store dictionaries
+                nonValidRows = [] # List to store the rows with non-valid data
+                for row in csv_reader:
+                    if (self.isFloat(row['latitude'])) and (self.isFloat(row['longitude'])) and (self.isFloat(row['weight_kg'])):
+                        row['latitude'] = self.stringToNumber(row['latitude'])
+                        row['longitude'] = self.stringToNumber(row['longitude'])
+                        row['weight_kg'] = self.stringToNumber(row['weight_kg'])
 
-                    if (self.validCustomer(row['customer'])) and (self.validLatLong(row['latitude'],row['longitude'])) and (self.validPriority(row['priority'])):
-                        validRows.append(row)
+                        if (self.validCustomer(row['customer'])) and (self.validLatLong(row['latitude'],row['longitude'])) and (self.validWeight(row['weight_kg'])) and (self.validPriority(row['priority'])):
+                            validRows.append(row)
+                        else:
+                            print(f"{row}, \nRow contains non-valid data, REJECTED\n")
+                            nonValidRows.append(row)
                     else:
-                        print(f"{row}, \nRow contains non-valid data\n")
+                        print(f"{row}, \nRow contains non-valid data, REJECTED\n")
                         nonValidRows.append(row)
-                else:
-                    print(f"{row}, \nRow contains non-valid data\n")
-                    nonValidRows.append(row)
 
-        print('Valid Rows')
-        for data in validRows:
-            print(data)
-        print('---')
-        print('non-valid Rows')
-        for i in nonValidRows:
-            print(i)
+            self.writeRejectFile(nonValidRows)
+
+            return validRows
+        except:
+            print("....hello")
 
 
     def isFloat(self,string):
@@ -50,7 +49,7 @@ class DeliveryValidator:
                 num = float(num)
             return num
         except:
-            print(f"{string}, is not a numeric string")
+            print(f"'{string}', is not a numeric string")
 
     def validCustomer(self, customer):
         # check if customer is not-empty and that it is printable
@@ -65,7 +64,15 @@ class DeliveryValidator:
             if (-90 <= lat <= 90) and (-180 <= long <= 180):
                 return True
             else:
-                print(f"{lat} and/or {long} is not within the range")
+                print(f"{lat} and/or {long} is not within the range of lat(-90 to 90) or long(-180 to 180)")
+                return False
+
+    def validWeight(self,weight):
+         # check of the weight is non-negative
+            if weight >= 0:
+                return True
+            else:
+                print(f"{weight}, weight can not be a negative number")
                 return False
 
     def validPriority(self,priority):
@@ -73,7 +80,22 @@ class DeliveryValidator:
             case 'low' | 'medium' | 'high':  # Matches Low, Medium, High # https://www.geeksforgeeks.org/python/python-match-case-statement/
                 return True
             case _:
-                print(f"{priority}, does not match one of the pre-defined priority categories")
+                print(f"'{priority}', does not match one of the pre-defined priority categories")
                 return False
 
-one = DeliveryValidator()
+    def writeRejectFile(self,list): # https://www.geeksforgeeks.org/python/working-csv-files-python/
+        # name of fields
+        fields = ['customer', 'latitude', 'longitude', 'priority', 'weight_kg']
+        # csv-filename
+        fileName = 'rejected.csv'
+
+        # writing to csv file
+        with open(fileName, 'w') as csvfile:
+            # creating a csv dict writer object
+            writer = csv.DictWriter(csvfile, fieldnames=fields)
+            # writing headers (field names)
+            writer.writeheader()
+            # writing data rows
+            writer.writerows(list)
+
+
