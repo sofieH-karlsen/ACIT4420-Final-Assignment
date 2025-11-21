@@ -1,3 +1,17 @@
+def getprobabilityNr(listItem):
+    probabilityNr = 0
+    
+    match listItem['priority']:
+            case 'low':
+                probabilityNr = 1.2 
+            case 'medium':
+                probabilityNr = 1 
+            case'high':
+                probabilityNr = 0.6 
+            case _:
+                print("No valid priority found")   
+    return probabilityNr            
+
 def find_route(listDeliver, distances):
     total_distance = 0
     visited = []
@@ -8,20 +22,22 @@ def find_route(listDeliver, distances):
         lastStop = visited[-1]
         lastStop_index = listDeliver.index(lastStop)
         
-        min_distance = 0
+        minCost = 0
         next_stop = None
 
         for i in range(0, len(listDeliver)):
             if listDeliver[i] not in visited:
                 distance = distances[lastStop_index][i]
-                if next_stop is None or distance < min_distance:
-                    min_distance = distance
+                cost = distance * getprobabilityNr(listDeliver[i])
+                if next_stop is None or cost < minCost:
+                    minCost = cost
                     next_stop = listDeliver[i]
+                    stepDistance = distance
         
-        print(f"Next stop: {next_stop['customer']} at distance {round(min_distance, 2)} km")
+        print(f"Next stop: {next_stop['customer']} at distance {round(stepDistance, 2)} km, cost:{minCost}, priority {next_stop['priority']}")
         route.append(next_stop)
         visited.append(next_stop)
-        total_distance += min_distance
+        total_distance += stepDistance
     
     route.append(listDeliver[0])  # Return to depot
     total_distance += distances[listDeliver.index(visited[-1])][0]  # Distance back to depot
