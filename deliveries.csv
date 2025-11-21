@@ -1,17 +1,18 @@
 customer,latitude,longitude,priority,weight_kg
-Alice,59.9128,10.7463,high,4.3
+Alice,59.9312,10.6845,high,4.3
 Benny,100.30,10.23,low,2
-Charlie,59.9265,10.7321,medium,3.5
-Daniel,59.9057,10.7619,low,3
-Elling,59.9189,10.7682,Viktig,5
+Charlie,59.8978,10.8124,medium,3.5
+Daniel,59.9561,10.7213,low,3
+Elling,59.9189,10.7682,very high,5
 Fredrik,60.32,-190.3,medium,3
-Georg,59.9381,10.7127,high,2
+Georg,59.8754,10.7642,high,2
 Helene,59.8994,10.7803,low,-4
-Ingrid,59.9222,10.7358,medium,7
+Ingrid,59.9489,10.8291,medium,7
 Jenny,59.9222,10.7358,medium,syv
-Karoline,59.9310,10.7491,high,6.3
+Karoline,59.9223,10.5998,high,6.3
 Lasse,feemtini,10.34,low,3.2
-Merete,59.9144,10.7709,medium,0.3
+Merete,59.8891,10.7033,medium,0.3
 Nina,59.90,ti.syttisyv,high,9
-
-Olav,59.9050,10.7205,high,7.6
+Olav,59.9347,10.78155,high,7.6
+Peter,59.9065, 10.8459,low,2.4
+Quinn,59.9604, 10.6547,medium,4.1
