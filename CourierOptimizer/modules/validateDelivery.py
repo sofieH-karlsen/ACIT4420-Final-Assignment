@@ -1,5 +1,6 @@
 import csv
 import ast
+import re
 
 class DeliveryValidator:
     """ Class read and validate the CSV data"""
@@ -32,7 +33,7 @@ class DeliveryValidator:
 
             return validRows
         except:
-            print("....hello")
+            print("Noe noe fikk ikke åpnet fil")
 
 
     def isFloat(self,string):
@@ -53,7 +54,9 @@ class DeliveryValidator:
 
     def validCustomer(self, customer):
         # check if customer is not-empty and that it is printable
-        if len(customer) != 0 and customer.isprintable(): # https://www.w3schools.com/python/ref_string_isprintable.asp
+        regPattern = re.compile(r"^[a-åA-Å]+$") # complie the regEx pattern
+
+        if len(customer) != 0 and re.fullmatch(regPattern, customer): # https://www.geeksforgeeks.org/python/how-to-check-a-valid-regex-string-using-python/
             return True
         else:
             print("given 'customer' is either empty or contains non-printable characters")
