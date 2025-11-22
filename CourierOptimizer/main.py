@@ -1,24 +1,67 @@
+import argparse
+import os
+from time import time
+
 from modules.validateDelivery import DeliveryValidator
-from modules.calculateDistance import calcDistance, getDistances
-from modules.route import find_route
+from modules.optimize import optimize
 from modules.logger_config import setup_logger
 
-import logging
+import logging # https://realpython.com/python-logging/
 setup_logger()
 
-depotLat, depotLon = 59.9139, 10.7522  # Example coordinates for Oslo center
+def timer_func(func): # https://www.geeksforgeeks.org/python/timing-functions-with-decorators-python/
+    # This function shows the execution time of
+    # the function object passed
+    def wrap_func(*args, **kwargs):
+        t1 = time()
+        result = func(*args, **kwargs)
+        t2 = time()
+        logging.info(f'Function {func.__name__!r} executed in {(t2-t1):.4f}s\n' + ('='*60)+'\n')
+        return result
+    return wrap_func
 
-deliveries = [{'customer': 'Depot', 'latitude': depotLat, 'longitude': depotLon, 'priority': 'depot', 'weight_kg': 0.0}] + DeliveryValidator().validDeliveries # https://www.geeksforgeeks.org/python/python-perform-append-at-beginning-of-list/
 
-nr_deliveries = len(deliveries)
-
-distance_matrix = getDistances(nr_deliveries, deliveries)
-
-route, totalDistance = find_route(deliveries, distance_matrix)
+def mainOptimize(deliveries:DeliveryValidator, depotLat:float, depotLong:float, objective:str, mode:str):
+    optimize(deliveries, depotLat, depotLong, objective, mode)
 
 
-print()
-print("Route:")
-for stop in route:
-    print(f"{stop['customer']} Cordinates: ({stop['latitude']}, {stop['longitude']})")
-logging.info(f"Total distance traveled: {round(totalDistance, 2)} km")
+def build_parser(): # https://www.datacamp.com/tutorial/python-argparse?dc_referrer=https%3A%2F%2Fduckduckgo.com%2F
+    parser = argparse.ArgumentParser(description="something")
+
+    # arguments
+    parser.add_argument('depotLat', type=float, help='The latitude of the depot(where the route starts and ends)')
+    parser.add_argument('depotLong', type=float, help='The longitude of the depot(where the route starts and ends)')
+    parser.add_argument('objective', choices=['fastest', 'cheapest', 'greenest'],help = 'The main objective of the route')
+    parser.add_argument('mode', choices=['car', 'bike', 'walk'],help='The mode of transport')
+
+
+
+    return parser
+
+@timer_func
+def main():
+    logging.info('start')
+
+    parser = build_parser()
+    args = parser.parse_args()
+
+
+    # Validate depot latitude and longitude ranges
+    if not (-90 <= args.depotLat <= 90):
+        parser.error(f"{args.depotLat} is not within the range of latitude (-90 to 90)")
+    if not (-180 <= args.depotLong <= 180):
+        parser.error(f"{args.depotLong} is not within the range of longitude (-180 to 180)")
+
+    logging.info(f"Parameters: Depot = ({args.depotLat},{args.depotLong}), Objective = {args.objective}, Mode = {args.mode}")
+    logging.info(f"Static Parameters: Input file = deliveries.csv, Priority weights = (High: 0.6, Medium: 1.0, Low: 1.2)\n")
+
+    deliveries = DeliveryValidator()
+    mainOptimize(deliveries, args.depotLat, args.depotLong, args.objective, args.mode)
+
+    logging.info('end')
+
+
+
+
+if __name__ == "__main__":
+    main()
