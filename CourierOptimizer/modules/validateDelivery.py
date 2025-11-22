@@ -2,6 +2,8 @@ import csv
 import ast
 import re
 
+import logging
+
 class DeliveryValidator:
     """ Class read and validate the CSV data"""
     def __init__(self, file_path="deliveries.csv"):
@@ -10,11 +12,11 @@ class DeliveryValidator:
 
     def validDeliveries(self):
         try:
-            with open('deliveries.csv', mode='r') as file:
+            with open(self.file_path, mode='r') as file:
                 csv_reader = csv.DictReader(file)  # Create DictReader
                 validRows = []  # List to store dictionaries
                 nonValidRows = [] # List to store the rows with non-valid data
-                for row in csv_reader:
+                for idx, row in enumerate(csv_reader, start=1):
                     if (self.isFloat(row['latitude'])) and (self.isFloat(row['longitude'])) and (self.isFloat(row['weight_kg'])):
                         row['latitude'] = self.stringToNumber(row['latitude'])
                         row['longitude'] = self.stringToNumber(row['longitude'])
@@ -23,17 +25,19 @@ class DeliveryValidator:
                         if (self.validCustomer(row['customer'])) and (self.validLatLong(row['latitude'],row['longitude'])) and (self.validWeight(row['weight_kg'])) and (self.validPriority(row['priority'])):
                             validRows.append(row)
                         else:
-                            print(f"{row}, \nRow contains non-valid data, REJECTED\n")
+                            logging.info(f"Row {idx} Skipped because of non-valid data, added to rejected.csv\n")
                             nonValidRows.append(row)
                     else:
-                        print(f"{row}, \nRow contains non-valid data, REJECTED\n")
+                        logging.info(f"Row {idx} Skipped because of non-valid data, added to rejected.csv\n")
                         nonValidRows.append(row)
 
             self.writeRejectFile(nonValidRows)
 
             return validRows
-        except:
-            print("Noe noe fikk ikke åpnet fil")
+        except Exception as e:
+            logging.error(f"Failed to read deliveries from '{self.file_path}': {e}")
+            # Return empty list to ensure callers always get an iterable
+            return []
 
 
     def isFloat(self,string):
@@ -50,7 +54,7 @@ class DeliveryValidator:
                 num = float(num)
             return num
         except:
-            print(f"'{string}', is not a numeric string")
+            logging.warning(f"'{string}', is not a numeric string")
 
     def validCustomer(self, customer):
         # check if customer is not-empty and that it is printable
@@ -59,7 +63,7 @@ class DeliveryValidator:
         if len(customer) != 0 and re.fullmatch(regPattern, customer): # https://www.geeksforgeeks.org/python/how-to-check-a-valid-regex-string-using-python/
             return True
         else:
-            print("given 'customer' is either empty or contains non-printable characters")
+            logging.warning(f"{customer} is either empty or contains non-printable characters")
             return False
 
     def validLatLong(self,lat,long):
@@ -67,7 +71,7 @@ class DeliveryValidator:
             if (-90 <= lat <= 90) and (-180 <= long <= 180):
                 return True
             else:
-                print(f"{lat} and/or {long} is not within the range of lat(-90 to 90) or long(-180 to 180)")
+                logging.warning(f"{lat} and/or {long} is not within the range of lat(-90 to 90) or long(-180 to 180)")
                 return False
 
     def validWeight(self,weight):
@@ -75,7 +79,7 @@ class DeliveryValidator:
             if weight >= 0:
                 return True
             else:
-                print(f"{weight}, weight can not be a negative number")
+                logging.warning(f"{weight}, weight can not be a negative number")
                 return False
 
     def validPriority(self,priority):
@@ -83,7 +87,7 @@ class DeliveryValidator:
             case 'low' | 'medium' | 'high':  # Matches Low, Medium, High # https://www.geeksforgeeks.org/python/python-match-case-statement/
                 return True
             case _:
-                print(f"'{priority}', does not match one of the pre-defined priority categories")
+                logging.warning(f"'{priority}', does not match one of the pre-defined priority categories(low | medium | high)")
                 return False
 
     def writeRejectFile(self,list): # https://www.geeksforgeeks.org/python/working-csv-files-python/
@@ -100,5 +104,3 @@ class DeliveryValidator:
             writer.writeheader()
             # writing data rows
             writer.writerows(list)
-
-
