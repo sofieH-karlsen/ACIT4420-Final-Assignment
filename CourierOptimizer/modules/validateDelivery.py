@@ -1,6 +1,7 @@
 import csv
 import ast
 import re
+import sys
 
 import logging
 
@@ -40,8 +41,9 @@ class DeliveryValidator:
             return total_rows,len(validRows),len(nonValidRows),validRows
         except Exception as e:
             logging.error(f"Failed to read deliveries from '{self.file_path}': {e}")
+            sys.exit(f"Run ended because there is no {self.file_path}, or it failed to read deliveries from {self.file_path}")
             # Return empty list to ensure callers always get an iterable
-            return []
+            #return 0,0,0,[]
 
 
     def isFloat(self,string):
