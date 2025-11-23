@@ -1,9 +1,9 @@
 import csv
 
-from modules.validateDelivery import DeliveryValidator
-from modules.calculateDistance import getDistances
-from modules.staticValues import getPriorityWeight, getModeValues
-from modules.formatTime import float_to_hhmm
+from .validateDelivery import DeliveryValidator
+from .calculateDistance import getDistances
+from .staticValues import getPriorityWeight, getModeValues
+from .formatTime import float_to_hhmm
 
 import logging
 
