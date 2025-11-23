@@ -1,6 +1,7 @@
 import argparse
 import os
 from time import time
+from datetime import datetime
 
 from modules.validateDelivery import DeliveryValidator
 from modules.optimize import optimize
@@ -14,9 +15,12 @@ def timer_func(func): # https://www.geeksforgeeks.org/python/timing-functions-wi
     # the function object passed
     def wrap_func(*args, **kwargs):
         t1 = time()
+        start = datetime.now()
         result = func(*args, **kwargs)
         t2 = time()
+        end = datetime.now()
         logging.info(f'Function {func.__name__!r} executed in {(t2-t1):.4f}s\n' + ('='*60)+'\n')
+        print(f'\nRun started\n {start}\nRun ended\n {end} (duration {(t2-t1):.4f}s)\n')
         return result
     return wrap_func
 
@@ -54,6 +58,10 @@ def main():
 
     logging.info(f"Parameters: Depot = ({args.depotLat},{args.depotLong}), Objective = {args.objective}, Mode = {args.mode}")
     logging.info(f"Static Parameters: Input file = deliveries.csv, Priority weights = (High: 0.6, Medium: 1.0, Low: 1.2)\n")
+
+    print('-----RUN SUMMARY-----')
+    print(f"Parameters:\n Depot = ({args.depotLat},{args.depotLong})\n Objective = {args.objective}\n Mode = {args.mode}\n")
+    print(f"Static Parameters:\n Input file = deliveries.csv\n Priority weights = (High: 0.6, Medium: 1.0, Low: 1.2)\n")
 
     deliveries = DeliveryValidator()
     mainOptimize(deliveries, args.depotLat, args.depotLong, args.objective, args.mode)

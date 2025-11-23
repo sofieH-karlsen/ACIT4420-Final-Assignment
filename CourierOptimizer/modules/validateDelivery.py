@@ -8,15 +8,19 @@ class DeliveryValidator:
     """ Class read and validate the CSV data"""
     def __init__(self, file_path="deliveries.csv"):
         self.file_path = file_path
-        self.validDeliveries = self.validDeliveries()
+        self.total_rows,self.valid_count,self.reject_count, self.validDeliveries = self.validDeliveries()
+
 
     def validDeliveries(self):
         try:
             with open(self.file_path, mode='r') as file:
                 csv_reader = csv.DictReader(file)  # Create DictReader
+                total_rows = 0
                 validRows = []  # List to store dictionaries
                 nonValidRows = [] # List to store the rows with non-valid data
                 for idx, row in enumerate(csv_reader, start=1):
+                    # track total rows read from the CSV
+                    total_rows +=1
                     if (self.isFloat(row['latitude'])) and (self.isFloat(row['longitude'])) and (self.isFloat(row['weight_kg'])):
                         row['latitude'] = self.stringToNumber(row['latitude'])
                         row['longitude'] = self.stringToNumber(row['longitude'])
@@ -33,7 +37,7 @@ class DeliveryValidator:
 
             self.writeRejectFile(nonValidRows)
 
-            return validRows
+            return total_rows,len(validRows),len(nonValidRows),validRows
         except Exception as e:
             logging.error(f"Failed to read deliveries from '{self.file_path}': {e}")
             # Return empty list to ensure callers always get an iterable

@@ -26,8 +26,19 @@ def writeRouteFile(list): # https://www.geeksforgeeks.org/python/working-csv-fil
             # writing data rows
             writer.writerows(list)
 
-def consoleSummary():
-    pass
+def consoleSummary(rowsread,rowsValid,rowsReject,stops,distance,time,cost,co2):
+    print('INPUT:')
+    print(f'    rows read: {rowsread}')
+    print(f'    rows accepted: {rowsValid}')
+    print(f'    rows rejected: {rowsReject} (see rejected.csv)')
+    print()
+    print('TOTALS:')
+    print(f'    Stops: {stops} (depot included)')
+    print(f'    Total distance: {distance} km')
+    print(f'    Total time (travelled): {time} (hh:mm)')
+    print(f'    Total cost: {cost} NOK')
+    print(f'    Total COS2: {co2} g')
+
 
 def routeStop(stop,customer,distance,cDistance,eta,cost,co2):
     return {"stop": stop,"customer":customer,"distance": distance,"cumulative_distance":cDistance,"eta(hh:mm)":eta,"cost(NOK)":cost,"co2(g)":co2}
@@ -74,7 +85,7 @@ def optimize(valid, depotLat, depotLong, objective, mode):
     distanceDepot = round(distances[deliveries.index(visited[-1])][0],2)
 
     total_distance += distanceDepot
-    total_time = float_to_hhmm(total_distance/mSpeed)
+    total_time = float_to_hhmm(total_distance / mSpeed) if mSpeed and mSpeed > 0 else "00:00"
     total_cost = round(mCost*total_distance,2)
     total_co2 = round(mCO2*total_distance,2)
 
@@ -97,4 +108,6 @@ def optimize(valid, depotLat, depotLong, objective, mode):
 
     logging.info('Full route in route.csv\n')
     writeRouteFile(route)
+
+    consoleSummary(valid.total_rows,valid.valid_count,valid.reject_count,len(visited),round(total_distance,2),total_time,total_cost,total_co2)
 
