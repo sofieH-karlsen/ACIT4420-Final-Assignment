@@ -3,9 +3,9 @@ import os
 from time import time
 from datetime import datetime
 
-from .modules.validateDelivery import DeliveryValidator
-from .modules.optimize import optimize
-from .modules.logger_config import setup_logger
+from modules.validateDelivery import DeliveryValidator
+from modules.optimize import optimize
+from modules.logger_config import setup_logger
 
 import logging # https://realpython.com/python-logging/
 setup_logger()

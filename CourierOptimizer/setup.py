@@ -16,8 +16,7 @@ setup(
     install_requires=read_requirements(),
     entry_points={
         'console_scripts': [
-            'optimizer = CourierOptimizer.main:main',  # points to main() inside main.py
-            'game=GameOfLife.main:main',
+            'optimizer = main:main',  # points to main() inside main.py
         ],
     },
 )
