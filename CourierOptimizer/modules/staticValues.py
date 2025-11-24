@@ -18,10 +18,11 @@ def getModeValues(mode):
     speed = 0 # km/h
     cost = 0 # NOK/km
     co2 = 0 # g/km
+
     # normalize input
     if mode is None:
         mode = ''
-    mode_key = str(mode).lower()
+    mode_key = str(mode).lower() # String.lover source
 
     match mode_key:
         case 'car':
@@ -45,6 +46,3 @@ def getModeValues(mode):
                 pass
 
     return speed, cost, co2
-
-def modeForObjective(objective):
-    pass

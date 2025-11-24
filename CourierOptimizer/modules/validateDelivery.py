@@ -42,11 +42,10 @@ class DeliveryValidator:
         except Exception as e:
             logging.error(f"Failed to read deliveries from '{self.file_path}': {e}")
             sys.exit(f"Run ended because there is no {self.file_path}, or it failed to read deliveries from {self.file_path}")
-            # Return empty list to ensure callers always get an iterable
-            #return 0,0,0,[]
 
 
     def isFloat(self,string):
+        # Double-checks that the converted string is a float
         if isinstance(self.stringToNumber(string), float):
             return True
         else:
@@ -55,7 +54,7 @@ class DeliveryValidator:
     def stringToNumber(self,string):
         try:
             # convert a numeric string to a int or float
-            num = ast.literal_eval(string) # https://www.geeksforgeeks.org/python/convert-string-to-float-in-python/
+            num = ast.literal_eval(string)
             if type(num) == int:
                 num = float(num)
             return num
@@ -64,9 +63,9 @@ class DeliveryValidator:
 
     def validCustomer(self, customer):
         # check if customer is not-empty and that it is printable
-        regPattern = re.compile(r"^[a-åA-Å]+$") # complie the regEx pattern
+        regPattern = re.compile(r"^[a-åA-Å]+$") # compile the regEx pattern
 
-        if len(customer) != 0 and re.fullmatch(regPattern, customer): # https://www.geeksforgeeks.org/python/how-to-check-a-valid-regex-string-using-python/
+        if len(customer) != 0 and re.fullmatch(regPattern, customer):
             return True
         else:
             logging.warning(f"{customer} is either empty or contains non-printable characters")
@@ -89,8 +88,9 @@ class DeliveryValidator:
                 return False
 
     def validPriority(self,priority):
+        # Checks whether the priority matches one of the three cases
         match priority:
-            case 'low' | 'medium' | 'high':  # Matches Low, Medium, High # https://www.geeksforgeeks.org/python/python-match-case-statement/
+            case 'low' | 'medium' | 'high':
                 return True
             case _:
                 logging.warning(f"'{priority}', does not match one of the pre-defined priority categories(low | medium | high)")

@@ -7,10 +7,10 @@ from modules.validateDelivery import DeliveryValidator
 from modules.optimize import optimize
 from modules.logger_config import setup_logger
 
-import logging # https://realpython.com/python-logging/
+import logging
 setup_logger()
 
-def timer_func(func): # https://www.geeksforgeeks.org/python/timing-functions-with-decorators-python/
+def timer_func(func):
     # This function shows the execution time of
     # the function object passed
     def wrap_func(*args, **kwargs):
@@ -42,7 +42,7 @@ def build_parser(): # https://www.datacamp.com/tutorial/python-argparse?dc_refer
 
     return parser
 
-@timer_func
+@timer_func # function decorator
 def main():
     logging.info('start')
 

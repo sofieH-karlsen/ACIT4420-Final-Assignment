@@ -7,11 +7,7 @@ from .formatTime import float_to_hhmm
 
 import logging
 
-#depotLat, depotLon = 59.9139, 10.7522  # Example coordinates for Oslo center
-#mode = 'car'
-#objective = 'fastest'
-
-def writeRouteFile(list): # https://www.geeksforgeeks.org/python/working-csv-files-python/
+def writeRouteFile(list):
         # name of fields
         fields = ['stop', 'customer', 'distance', 'cumulative_distance', 'eta(hh:mm)','cost(NOK)','co2(g)']
         # csv-filename
@@ -44,7 +40,7 @@ def routeStop(stop,customer,distance,cDistance,eta,cost,co2):
     return {"stop": stop,"customer":customer,"distance": distance,"cumulative_distance":cDistance,"eta(hh:mm)":eta,"cost(NOK)":cost,"co2(g)":co2}
 
 def optimize(valid, depotLat, depotLong, objective, mode):
-    deliveries = [{'customer': 'Depot', 'latitude': depotLat, 'longitude': depotLong}] +  valid.validDeliveries # https://www.geeksforgeeks.org/python/python-perform-append-at-beginning-of-list/
+    deliveries = [{'customer': 'Depot', 'latitude': depotLat, 'longitude': depotLong}] +  valid.validDeliveries 
     distances = getDistances(len(deliveries), deliveries)
 
     total_distance = 0
@@ -59,15 +55,15 @@ def optimize(valid, depotLat, depotLong, objective, mode):
         lastStop = visited[-1]
         lastStop_index = deliveries.index(lastStop)
 
-        max_pro = 0
+        min_score = 0
         next_stop = None
 
         for i in range(0, len(deliveries)):
             if deliveries[i] not in visited:
                 distance = distances[lastStop_index][i]
-                pro = distance * getPriorityWeight(deliveries[i])
-                if next_stop is None or pro < max_pro:
-                    max_pro = pro
+                score = distance * getPriorityWeight(deliveries[i])
+                if next_stop is None or score < min_score:
+                    min_score = score
                     next_stop = deliveries[i]
                     stepDistance = distance
 
