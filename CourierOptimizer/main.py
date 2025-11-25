@@ -30,7 +30,7 @@ def mainOptimize(deliveries:DeliveryValidator, depotLat:float, depotLong:float, 
 
 
 def build_parser(): # https://www.datacamp.com/tutorial/python-argparse?dc_referrer=https%3A%2F%2Fduckduckgo.com%2F
-    parser = argparse.ArgumentParser(description="something")
+    parser = argparse.ArgumentParser(description="Route optimizer CLI tool")
 
     # arguments
     parser.add_argument('depotLat', type=float, help='The latitude of the depot(where the route starts and ends)')
