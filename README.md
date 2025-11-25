@@ -174,7 +174,7 @@ The program can run by running the _main.py_ file together with two arguments
 The initial pattern you want to run should be specified in a _pattern.json_ file (Example found in repository or [further down](#example-input-files)).\
 The placement of the pattern file should be on the same level you run the main file from.\
 e.g,
-- if you run the file from the main directory (_ACIT4420-FinalAssignment_),\
+- if you run the file from the main directory (_acit4420-finalassignment_),\
 `python GameOfLife/main.py <generations> <increments>`\
 The _pattern.json_ should be in the main directory.
 - if you run the file from within _GameOfLife_,\
