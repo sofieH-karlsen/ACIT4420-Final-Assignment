@@ -9,7 +9,6 @@ This package and script was developed as part of the exam for the course **ACIT4
 The 'CourierOptimize' package calculates an efficient delivery route from a depot to multiple customer locations, while taking into account the delivery priorities.
 
 ### Structure of the package
-
 ```bash
 CourierOptimizer
 ├── modules
@@ -24,13 +23,14 @@ CourierOptimizer
 ├── requirements.txt
 └── setup.py
 ```
+
 ### Installation
 The package can simply be installed by running\
 `pip install "git+https://gitlab.com/Soso2509/acit4420-finalassignment.git@main#egg=courieroptimizer&subdirectory=CourierOptimizer"`\
 Together with the package this wil also install the requirements noted in `requirements.txt`.
 
 ### Usage
-Once the package is installed and an _deliveries.csv_ is created([Example can be found further down](#deliveriescsv))\
+Once the package is installed and an _deliveries.csv_ is created(_Example can be found in the repository or [further down](#example-input-files))\
 It can be run with the command `optimizer` followed these four arguments
 - `<latitude of the depot>`
 - `<longditude of the depot>`
@@ -144,19 +144,104 @@ and a log of the run, example
 
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
 ## Conway’s Game of Life
+This program simulates Conway’s Game of Life, taking an initial pattern of "on" and "off" cells on a grid and evolving it based on four rules ([source](10.4249/scholarpedia.1816)).
+
+1. Any ‘on’ cell (at time t-1) with fewer than two ‘on’ neighbours (at t -1) transitions to an ‘off’ state at time t
+2. Any ‘on’ cell (t -1) with two or three ‘on’ neighbours (t -1) remains ‘on’ at time t
+3. Any ‘on’ cell (t -1) with more than three ‘on’ neighbours (t -1) transitions to an ‘off’ state at time t
+4. And ‘off’ cell (t -1) with exactly three ‘on’ neighbours (t -1) transitions to an ‘on’ state at time t\
+
+Outputting a file, _genData.json_, containing the positions of each "on" cell, and a file displaying each generation of the grid, _genStates.txt_.
+
+### Structure of the program
+```bash
+GameOfLife
+├── modules
+│   ├── nextGen.py
+│   ├── patternsReader.py
+│   ├── printGrid.py
+│   ├── runner.py
+│   └── writeToFile.py
+└── main.py
+```
+
+### Usage
+The program can run by running the _main.py_ file together with two arguments
+- `<generations>` - the number of generation you want the program to run
+- `<increments>` - at what increments you want the grid to be printed in the console
+
+The initial pattern you want to run should be specified in a _pattern.json_ file (Example found in repository or [further down](#example-input-files)).\
+The placement of the pattern file should be on the same level you run the main file from.\
+e.g,
+- if you run the file from the main directory (_ACIT4420-FinalAssignment_),\
+`python GameOfLife/main.py <generations> <increments>`\
+The _pattern.json_ should be in the main directory.
+- if you run the file from within _GameOfLife_,\
+`python main.py <generations> <increments>`\
+The pattern should be within the _GameOFLife_ folder
+
+#### Example outputs
+```bash
+# Console Output
+=====Generation 0 =====
+Coordinates of currently alive cells are [(6, 2), (6, 3), (6, 4), (7, 2), (7, 3)]
+............
+............
+......♡♡....
+......♡♡....
+......♡.....
+............
+............
+............
+
+=====Generation 1=====
+Coordinates of currently alive cells are {(7, 4), (6, 2), (6, 4), (7, 2), (5, 3)}
+............
+............
+......♡♡....
+.....♡......
+......♡♡....
+............
+............
+............
+```
+
+```json
+# genData.json
+[
+  {
+    "generation": 0,
+    "alive_cells": "[[6,2],[6,3],[6,4],[7,2],[7,3]]"
+  },
+  {
+    "generation": 1,
+    "alive_cells": "[[5,3],[6,2],[6,4],[7,2],[7,4]]"
+  }
+]
+```
+```txt
+# genStates.txt
+===== Generation 0 =====
+............
+............
+......♡♡....
+......♡♡....
+......♡.....
+............
+............
+............
+
+===== Generation 1 =====
+............
+............
+......♡♡....
+.....♡......
+......♡♡....
+............
+............
+............
+```
 
 ## Example Input files
 
@@ -173,4 +258,15 @@ Georg,59.8754,10.7642,high,2
 Helene,59.8994,10.7803,low,-4
 Ingrid,59.9489,10.8291,medium,7
 Jenny,59.9222,10.7358,medium,syv
+```
+
+### pattern.json
+```json
+{
+  "width": 12,
+  "height": 8,
+  "alive_cells": [
+    [6,2],[6,3],[6,4],[7,2],[7,3]
+  ]
+}
 ```
