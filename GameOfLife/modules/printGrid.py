@@ -1,4 +1,6 @@
-def consoleGrid(w,h,alive,alive_char='O', dead_char='.'):
+def consoleGrid(w,h,alive,alive_char, dead_char):
+    print(f'Coordinates of currently alive cells are {alive}')
+    
     for y in range(h):
         for x in range(w):
             if (x,y) in alive:

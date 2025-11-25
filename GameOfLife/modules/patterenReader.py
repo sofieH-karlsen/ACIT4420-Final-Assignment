@@ -13,23 +13,12 @@ class Pattern:
             with open(self.file_path, "r") as file:
                 raw = json.load(file)
         except FileNotFoundError:
-            print(f'{self.file_path} was not found, instead pattern is width:5, height:5 and alive_cells [[1,3],[2,3],[3,3]]')
+            print(f'{self.file_path} was not found, instead pattern is width:5, height:5 and alive_cells [[1,2],[2,2],[3,2]]')
             raw = {"width": 5, "height": 5, "alive_cells": [[1,2], [2,2], [3,2]]}
 
         return self.validateData(raw)
 
     def validateData(self,raw):
-        """Gotten by asking Copilot
-                {
-                "width": 6,
-                "height": 6,
-                "alive_cells": [[3,4], [4,4], [5,4]]
-                }
-
-                Some ways to validate this to make sure that width and height is  non-negative ints
-                And the alive cells are in the form of [[n,n],[n,n],[],[]] and the numbers are int
-        """
-
         if not isinstance(raw, dict):
             raise TypeError("Input must be a JSON object / Python dict.")
 

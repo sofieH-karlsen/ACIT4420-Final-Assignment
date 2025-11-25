@@ -1,25 +1,25 @@
 import json
 
 
-def formatForJson(gen,aliveCells):
+def formatGenData(gen,aliveCells):
     # Convert set of tuples to a stable list-of-lists (sort for deterministic order)
     alive_list = [list(t) for t in sorted(aliveCells)]
 
     compact_cells = json.dumps(alive_list, separators=(',', ':'))
 
-    gen_pattern = {
+    gen_occurrence = {
         "generation": gen,
         "alive_cells": compact_cells
         }
 
-    return gen_pattern
+    return gen_occurrence
 
 
 def writeGenData(data, file_path = 'genData.json'):
     with open(file_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, separators=(",", ": "))
 
-def formatGenStates(w, h, alive, gen, alive_char='O', dead_char='.'):
+def formatGenStates(w, h, alive, gen, alive_char, dead_char):
     alive_set = set(alive)  # ensure O(1) membership
     box = ''
 
@@ -33,7 +33,7 @@ def formatGenStates(w, h, alive, gen, alive_char='O', dead_char='.'):
     return box
     print(box)
 
-def writeGenStates(stateList, file_path = 'gridStates.txt'):
-    text = "".join(stateList)
+def writeGenStates(stateString, file_path = 'gridStates.txt'):
+    text = "".join(stateString)
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(text)

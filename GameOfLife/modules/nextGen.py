@@ -1,7 +1,7 @@
 import collections
 
 def evolver(cells_alive):
-    # Evolving the grit to the next gen. which will check the currently alive cells and their neighbors to determine the next generation of alive cells.
+    # Evolving the grid to the next gen. which will check the currently alive cells and their neighbors to determine the next generation of alive cells.
     neighbors = ( # represents the difference between target cell and neighbours
         (-1, -1),  # Above left
         (-1, 0),  # Above
@@ -15,9 +15,9 @@ def evolver(cells_alive):
 
     num_neighbors = collections.defaultdict(int) # subclass of dict https://www.geeksforgeeks.org/python/defaultdict-in-python/ (when asked for a possible solution to me often getting a key error)
 
-    for row, col in cells_alive: # Rum loop over the currently alive cells, to determine the next gen of alive cells
-        for diffRow, diffCol in neighbors: # loop over the diff in target and neighbour - to know how many alive neighbours for both living and dead cells
-            num_neighbors[(row + diffRow, col + diffCol)] += 1
+    for x, y in cells_alive: # Rum loop over the currently alive cells, to determine the next gen of alive cells
+        for diffX, diffY in neighbors: # loop over the diff in target and neighbour - to know how many alive neighbours for both living and dead cells
+            num_neighbors[(x + diffX, y + diffY)] += 1
 
     alive = cells_alive
 
@@ -43,5 +43,8 @@ def removeHiddenCells(w,h,cells_alive):
         x,y = cell
         if (0 <= x < w and 0 <= y < h):
             cells.add(cell)
+
+    if (cells_alive - cells):
+        print(cells_alive - cells)
 
     return cells

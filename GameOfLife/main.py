@@ -23,33 +23,23 @@ def main():
     if not (0 <= args.increments):
         parser.error(f"{args.increments} is not a positive number")
     if (args.increments > args.generations):
-        parser.error(f"{args.increments} can not be bigger than {args.generation}")
+        parser.error(f"The increments({args.increments}) can not be bigger than the number of generations({args.generations})")
 
 
     input = Pattern()
 
-    alive = 'O'  # The character representing a living cell.
+    alive = '♡'  # The character representing a living cell.
     dead = '.' # The character representing a dead cell.
 
     width = input.width
     height = input.height
 
+    alive_cells = input.alive_cells
+
     generations = args.generations
     increment = args.increments
 
-    alive_cells = input.alive_cells
-
     run(width, height,alive_cells,generations,increment,alive,dead)
-
-
-
-
-
-
-
-
-
-
 
 
 if __name__ == "__main__":
