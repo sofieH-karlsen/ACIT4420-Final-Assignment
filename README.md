@@ -26,7 +26,7 @@ CourierOptimizer
 
 ### Installation
 The package can simply be installed by running\
-`pip install "git+https://gitlab.com/Soso2509/acit4420-finalassignment.git@main#egg=courieroptimizer&subdirectory=CourierOptimizer"`\
+`pip install "git+https://github.com/sofieH-karlsen/acit4420-final-assignment.git@main#egg=courieroptimizer&subdirectory=CourierOptimizer"`\
 Together with the package this wil also install the requirements noted in `requirements.txt`.
 
 ### Usage
